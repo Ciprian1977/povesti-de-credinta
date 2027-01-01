@@ -8,9 +8,9 @@
 // ═════════════════════════════════════════════════════════════════
 // OneSignal are propriul service worker în /onesignal/ (scope separat), ca să nu se bată cu acesta.
 
-const CACHE_STATIC = 'pdc-static-v43';
-const CACHE_PAGES  = 'pdc-pages-v43';
-const CACHE_API    = 'pdc-api-v43';
+const CACHE_STATIC = 'pdc-static-v44';
+const CACHE_PAGES  = 'pdc-pages-v44';
+const CACHE_API    = 'pdc-api-v44';
 
 // Resurse statice pre-cache la instalare
 const STATIC_ASSETS = [
@@ -20,13 +20,14 @@ const STATIC_ASSETS = [
   '/css/style.min.css',
   '/css/tema.css?v=17',
   '/js/ui.js?v=12',
-  '/js/corectura-provizorie.js?v=20',
+  '/js/corectura-provizorie.js?v=21',
   '/js/min/app.min.js?v=23',
   '/js/app.js?v=23',
   '/manifest.json',
   '/offline.html',
   '/data/calendar.json',
   '/data/calendar-validat-2026-t4.json?v=12',
+  '/data/calendar-validat-2027-t1.json?v=1',
   '/data/lectionar.json',
   '/rugaciuni.html',
   '/calendar.html',

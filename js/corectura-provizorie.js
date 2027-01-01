@@ -7,7 +7,8 @@
  *     fără textul integral al Apostolului și al Evangheliei. Baza de date NU se modifică.
  *  2. Elementele care afișau aceste informații sunt ascunse.
  *  3. În locul textului generat apare textul integral al Apostolului și Evangheliei din Biblia 1914 (Ediția Sfântului Sinod, domeniu public).
- *  4. Pentru 1 octombrie – 31 decembrie 2026, sfinții afișați vin din calendarul validat (data/calendar-validat-2026-t4.json).
+ *  4. Pentru 1 octombrie 2026 – 31 ianuarie 2027, sfinții afișați vin din calendarele validate
+ *     (data/calendar-validat-2026-t4.json și data/calendar-validat-2027-t1.json).
  *
  * Pentru a anula măsura: se scoate acest fișier din pagini (sau PDC_CORECTURA.activ = false).
  */
@@ -15,7 +16,7 @@
   var C = window.PDC_CORECTURA = { activ: true };
   // Datele zilei salvate pe telefon (localStorage, valabile toată ziua) au fost filtrate de versiunea de atunci a acestui
   // fișier. La o versiune nouă a corecturii, se șterg, ca pagina să ia din nou textul zilei, filtrat cu regulile noi.
-  var VERSIUNE = '20';
+  var VERSIUNE = '21';
   try {
     if (localStorage.getItem('pdc_corectura_v') !== VERSIUNE) {
       localStorage.removeItem('pdc_cache_v5');
@@ -39,11 +40,20 @@
   // Supabase NU se modifică; generarea zilnică NU este atinsă.
   var fetchOriginal = window.fetch ? window.fetch.bind(window) : null;
   var URL_VALIDAT = '/data/calendar-validat-2026-t4.json?v=12';
+  var URL_VALIDAT_2027_T1 = '/data/calendar-validat-2027-t1.json?v=1';
   var pValidat = null;
+  // Fiecare fișier validat se citește separat; zilele lor se reunesc. Dacă un fișier lipsește, celelalte rămân valabile.
+  function unFisier(url) {
+    return fetchOriginal(url).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { return (j && j.zile) || {}; }).catch(function () { return {}; });
+  }
   function calendarValidat() {
     if (!pValidat) {
-      pValidat = fetchOriginal ? fetchOriginal(URL_VALIDAT).then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (j) { return (j && j.zile) || {}; }).catch(function () { return {}; }) : Promise.resolve({});
+      pValidat = fetchOriginal ? Promise.all([unFisier(URL_VALIDAT), unFisier(URL_VALIDAT_2027_T1)]).then(function (l) {
+        var V = {};
+        l.forEach(function (z) { Object.keys(z).forEach(function (iso) { V[iso] = z[iso]; }); });
+        return V;
+      }) : Promise.resolve({});
     }
     return pValidat;
   }
