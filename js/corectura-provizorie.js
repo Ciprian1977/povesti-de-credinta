@@ -16,7 +16,7 @@
   var C = window.PDC_CORECTURA = { activ: true };
   // Datele zilei salvate pe telefon (localStorage, valabile toată ziua) au fost filtrate de versiunea de atunci a acestui
   // fișier. La o versiune nouă a corecturii, se șterg, ca pagina să ia din nou textul zilei, filtrat cu regulile noi.
-  var VERSIUNE = '21';
+  var VERSIUNE = '22';
   try {
     if (localStorage.getItem('pdc_corectura_v') !== VERSIUNE) {
       localStorage.removeItem('pdc_cache_v5');
@@ -40,7 +40,7 @@
   // Supabase NU se modifică; generarea zilnică NU este atinsă.
   var fetchOriginal = window.fetch ? window.fetch.bind(window) : null;
   var URL_VALIDAT = '/data/calendar-validat-2026-t4.json?v=12';
-  var URL_VALIDAT_2027_T1 = '/data/calendar-validat-2027-t1.json?v=1';
+  var URL_VALIDAT_2027_T1 = '/data/calendar-validat-2027-t1.json?v=2';
   var pValidat = null;
   // Fiecare fișier validat se citește separat; zilele lor se reunesc. Dacă un fișier lipsește, celelalte rămân valabile.
   function unFisier(url) {
